@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Escape: El Código Fantasma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-pink: #ff00c1;
+            --dark-bg: #050112;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(188, 19, 254, 0.05) 0%, transparent 80%),
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 100%, 100% 4px, 4px 100%;
+        }
+
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .neon-border {
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue), inset 0 0 5px var(--neon-blue);
+        }
+
+        .neon-text-blue { text-shadow: 0 0 8px var(--neon-blue); }
+        .neon-text-purple { text-shadow: 0 0 8px var(--neon-purple); }
+
+        .btn-neon {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--neon-purple);
+            color: var(--neon-purple);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-purple);
+            color: white;
+            box-shadow: 0 0 25px var(--neon-purple);
+            transform: scale(1.02);
+        }
+
+        .card {
+            background: rgba(10, 5, 25, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 4px solid var(--neon-blue);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 50;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 243, 255, 0.1) 50%, rgba(0, 0, 0, 0) 100%);
+            position: fixed;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        .hidden-section { display: none; }
+        
+        .correct-anim { animation: successPulse 0.6s ease-out; }
+        @keyframes successPulse {
+            0% { box-shadow: 0 0 0px green; }
+            50% { box-shadow: 0 0 40px green; background: rgba(0, 255, 0, 0.1); }
+            100% { box-shadow: 0 0 0px green; }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--neon-blue);
+            white-space: nowrap;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--neon-blue); } }
+
+        .narrative-box {
+            border-left: 2px solid var(--neon-pink);
+            background: rgba(255, 0, 193, 0.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="scanline"></div>
+
+    <!-- PANTALLA DE REGISTRO -->
+    <div id="setup-section" class="max-w-md w-full p-8 card neon-border">
+        <div class="text-center mb-6">
+            <h1 class="orbitron text-3xl neon-text-blue">TERMINAL_HACKER</h1>
+            <p class="text-xs text-blue-400 mt-2">STATUS: ESPERANDO CONEXIÓN...</p>
+        </div>
+        
+        <p class="mb-6 text-gray-400 text-sm leading-tight border-l-2 border-red-500 pl-4 italic">
+            "Alguien ha inyectado un código fantasma en el servidor de la escuela. Las definiciones de tecnología están desapareciendo. Solo los equipos de grado 10 pueden restaurar los nodos de memoria."
+        </p>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs uppercase tracking-widest text-cyan-400 mb-1">ID DEL EQUIPO</label>
+                <input type="text" id="teamName" class="w-full bg-black border border-blue-900 p-2 text-blue-200 outline-none focus:border-cyan-400" placeholder="Nombre del grupo...">
+            </div>
+            <div>
+                <label class="block text-xs uppercase tracking-widest text-purple-400 mb-1">ESCUADRÓN (4 INTEGRANTES)</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="member1" class="bg-black border border-purple-900 p-2 text-purple-200 outline-none text-sm" placeholder="Nombre 1">
+                    <input type="text" id="member2" class="bg-black border border-purple-900 p-2 text-purple-200 outline-none text-sm" placeholder="Nombre 2">
+                    <input type="text" id="member3" class="bg-black border border-purple-900 p-2 text-purple-200 outline-none text-sm" placeholder="Nombre 3">
+                    <input type="text" id="member4" class="bg-black border border-purple-900 p-2 text-purple-200 outline-none text-sm" placeholder="Nombre 4">
+                </div>
+            </div>
+            <button onclick="startGame()" class="w-full py-3 mt-4 btn-neon orbitron font-bold">CONECTAR AL SERVIDOR</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE JUEGO -->
+    <div id="game-section" class="max-w-4xl w-full hidden-section">
+        <div class="flex flex-wrap justify-between items-center mb-4 gap-4">
+            <div class="bg-black/80 px-4 py-2 border-l-2 border-cyan-500">
+                <span class="text-[10px] text-cyan-400 uppercase block">Operativo:</span>
+                <span id="displayTeamName" class="orbitron text-lg text-white">---</span>
+            </div>
+            <div class="bg-black/80 px-4 py-2 border-l-2 border-purple-500 text-right">
+                <span class="text-[10px] text-purple-400 uppercase block">Integridad del Sistema:</span>
+                <span id="displayScore" class="orbitron text-lg neon-text-purple">0%</span>
+            </div>
+        </div>
+
+        <div id="mission-container" class="card p-8 neon-border relative">
+            <div id="progress-bar" class="absolute top-0 left-0 h-1 bg-cyan-400 transition-all duration-700" style="width: 0%"></div>
+            
+            <!-- Narrativa Dinámica -->
+            <div id="narrative-text" class="narrative-box p-3 mb-6 text-pink-400 text-sm italic font-mono">
+                Transmisión iniciada...
+            </div>
+
+            <div id="question-content">
+                <div class="flex items-center gap-3 mb-4">
+                    <span id="node-info" class="bg-cyan-900/40 text-cyan-400 px-2 py-1 text-xs orbitron border border-cyan-800">NODO_01</span>
+                    <h2 id="mission-title" class="text-xl orbitron text-white">CARGANDO...</h2>
+                </div>
+                
+                <p id="mission-desc" class="text-lg mb-8 leading-relaxed text-gray-200 bg-white/5 p-4 rounded border border-white/10">
+                    Buscando fragmentos de datos...
+                </p>
+                
+                <div class="text-xs text-blue-400 mb-2 uppercase tracking-widest">Selecciona los protocolos correctos:</div>
+                <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Opciones -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA FINAL -->
+    <div id="final-section" class="max-w-2xl w-full hidden-section text-center card p-10 neon-border">
+        <h1 class="orbitron text-4xl mb-6 neon-text-blue">ESTADO: 100% OPERATIVO</h1>
+        <div class="mb-8">
+            <p class="text-xl text-gray-400">El Código Fantasma ha sido neutralizado por el equipo <span id="finalTeamName" class="text-cyan-400 font-bold"></span>.</p>
+            <div class="my-8">
+                <span class="text-sm uppercase text-gray-500">Puntaje de Ciberseguridad:</span>
+                <p class="text-6xl orbitron neon-text-purple" id="finalScoreDisplay">0</p>
+            </div>
+        </div>
+        
+        <div class="bg-black/50 p-6 rounded border border-blue-900 text-left mb-8 relative">
+            <div class="absolute -top-3 left-4 bg-blue-900 px-2 text-[10px] orbitron">LOG_DE_CONEXIÓN</div>
+            <p class="italic text-gray-300 text-lg leading-relaxed" id="finalMessage">
+                "Hoy demostraron que no solo copiaron palabras. Las entendieron. La próxima clase las van a ver en código, en una base de datos real, y van a decir: 'eso ya lo sé'."
+            </p>
+        </div>
+
+        <button onclick="location.reload()" class="btn-neon p-4 px-8 orbitron">CERRAR SESIÓN</button>
+    </div>
+
+    <script>
+        const narrativeLines = [
+            "Hacker Fantasma: '¿Creen que una simple base de datos puede detenerme?'",
+            "SISTEMA: Nodo de inventario comprometido. Reconstruye el acceso.",
+            "Alerta: Los registros de costos están siendo borrados...",
+            "Mensaje interceptado: 'El flujo de datos debe ser lógico o fallará'.",
+            "SISTEMA: El firewall de Google Sheets requiere validación de entrada.",
+            "Hacker Fantasma: 'El orden de los pasos es mi mayor debilidad...'",
+            "SISTEMA: Detectada redundancia de datos. Aplica limpieza inmediata.",
+            "Aviso: El formato visual está mutando. Restaura la visibilidad.",
+            "SISTEMA: Se requiere un administrador con privilegios elevados (DBA).",
+            "Hacker Fantasma: '¡Imposible! La integridad de los datos está aumentando...'",
+            "Último Nodo: Aplicando simbología universal para sellar el sistema."
+        ];
+
+        const missions = [
+            {
+                team: 1,
+                title: "Logística Vital",
+                desc: "Una tienda de tecnología necesita saber en tiempo real cuántos equipos tiene, cuáles se vendieron y cuáles están por llegar. ¿Qué estructura necesitan?",
+                options: ["Normalización e Informes", "Sistema de gestión de inventario / Base de datos", "Análisis de costos y Registro", "Algoritmo y Entidad"],
+                correct: 1
+            },
+            {
+                team: 2,
+                title: "Identidad Atómica",
+                desc: "En una tabla de estudiantes, el nombre 'Juan' dentro de una casilla específica... ¿cómo se define técnicamente? ¿Y si esa tabla se conecta con otra por un código?",
+                options: ["Dato / Base de datos relacional", "Variable / Tabla simple", "Entidad / Atributo", "Campo / Registro"],
+                correct: 0
+            },
+            {
+                team: 3,
+                title: "Viabilidad Técnica",
+                desc: "El coordinador quiere saber qué equipos del colegio ya no sirven y cuánto costaría reponerlos versus repararlos. ¿Qué procesos debe ejecutar?",
+                options: ["Normalización", "Análisis del estado de equipos / Análisis de costos", "Simbología ANSI", "Integridad de datos"],
+                correct: 1
+            },
+            {
+                team: 4,
+                title: "El Filtro Maestro",
+                desc: "Tienes una base en Google Sheets y quieres que SOLO muestre portátiles activos, y que una celda bloquee cualquier texto donde van números.",
+                options: ["Macros / SQL", "Filtros activos / Validación de datos", "Búsqueda funcional", "Tipo de dato / Informe"],
+                correct: 1
+            },
+            {
+                team: 5,
+                title: "El Mapa Lógico",
+                desc: "Antes de programar, el desarrollador escribe paso a paso qué debe hacer el sistema usando un diagrama con flechas y figuras geométricas.",
+                options: ["Mapa mental", "Algoritmo / Diagrama de flujo", "Normalización", "Simbología ANSI"],
+                correct: 1
+            },
+            {
+                team: 6,
+                title: "Organización de Datos",
+                desc: "Un técnico entrega un documento con lo que encontró y, para evitar que los datos se repitan en la base, aplica una técnica de organización.",
+                options: ["Clave foránea", "Informe / Normalización", "Auditoría", "Base de datos relacional"],
+                correct: 1
+            },
+            {
+                team: 7,
+                title: "Excel Inteligente",
+                desc: "Necesitas que las celdas cambien de color según el estado del equipo y encontrar un registro entre miles usando una sola fórmula.",
+                options: ["Formatos condicionales / Fórmulas de búsqueda funcionales", "Gráficos / Tablas dinámicas", "Filtros / Macros", "Validación de datos"],
+                correct: 0
+            },
+            {
+                team: 8,
+                title: "El Gran Administrador",
+                desc: "Alguien se encarga de proteger la base de datos y conecta el registro de ventas con el de clientes mediante un código de otra tabla.",
+                options: ["Programador / Clave primaria", "Analista / Registro", "DBA / Clave foránea", "QA / Clave primaria"],
+                correct: 2
+            },
+            {
+                team: 9,
+                title: "Certificación de Error Cero",
+                desc: "Antes de publicar, un especialista verifica que todo funcione bien y que cada registro tenga un identificador único e irrepetible.",
+                options: ["Soporte técnico / Dato", "QA (Quality Assurance) / Clave primaria", "Analista BI / Variable", "DBA / Tabla"],
+                correct: 1
+            },
+            {
+                team: 10,
+                title: "Dibujo Universal",
+                desc: "Para que cualquier programador del mundo entienda el diseño de la base de datos, se usan figuras con significado estándar.",
+                options: ["Normas APA", "Simbología ANSI", "Pseudocódigo", "Lógica de algoritmo"],
+                correct: 1
+            }
+        ];
+
+        let currentMission = 0;
+        let score = 0;
+        let teamData = {};
+
+        function startGame() {
+            const name = document.getElementById('teamName').value;
+            if (!name) return alert("¡Identifica a tu equipo de hackers!");
+            
+            teamData.name = name;
+            document.getElementById('setup-section').classList.add('hidden-section');
+            document.getElementById('game-section').classList.remove('hidden-section');
+            document.getElementById('displayTeamName').innerText = name;
+            
+            loadMission();
+        }
+
+        function loadMission() {
+            if (currentMission >= missions.length) {
+                endGame();
+                return;
+            }
+
+            const m = missions[currentMission];
+            document.getElementById('narrative-text').innerText = narrativeLines[currentMission];
+            document.getElementById('node-info').innerText = `NODO_0${currentMission + 1}`;
+            document.getElementById('mission-title').innerText = `DESAFÍO: ${m.title}`;
+            document.getElementById('mission-desc').innerText = m.desc;
+            
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            
+            m.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "p-4 text-left border border-blue-900 bg-black/60 hover:border-cyan-400 hover:bg-cyan-900/20 transition-all rounded text-sm group";
+                btn.innerHTML = `<span class="text-cyan-500 font-mono">[OPCIÓN_${index + 1}]</span> ${opt}`;
+                btn.onclick = () => checkAnswer(index);
+                optionsGrid.appendChild(btn);
+            });
+
+            const progress = (currentMission / missions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function checkAnswer(idx) {
+            const m = missions[currentMission];
+            const container = document.getElementById('mission-container');
+
+            if (idx === m.correct) {
+                score += 100;
+                document.getElementById('displayScore').innerText = `${Math.round((currentMission + 1) / missions.length * 100)}%`;
+                container.classList.add('correct-anim');
+                
+                setTimeout(() => {
+                    container.classList.remove('correct-anim');
+                    currentMission++;
+                    loadMission();
+                }, 700);
+            } else {
+                score = Math.max(0, score - 25);
+                const btn = document.querySelectorAll('#options-grid button')[idx];
+                btn.classList.add('border-red-600', 'bg-red-900/40');
+                btn.innerHTML = `<span class="text-red-500 font-mono">[ERROR_DE_PROTOCOLO]</span>`;
+            }
+        }
+
+        function endGame() {
+            document.getElementById('game-section').classList.add('hidden-section');
+            document.getElementById('final-section').classList.remove('hidden-section');
+            document.getElementById('finalTeamName').innerText = teamData.name;
+            document.getElementById('finalScoreDisplay').innerText = score;
+        }
+    </script>
+</body>
+</html>
